@@ -1,0 +1,350 @@
+{
+  "users": [
+    {
+      "id": "ccc6abae-8f20-4063-b87b-306373324b6c",
+      "name": "jed tipudan",
+      "username": "jed",
+      "password": "$2a$10$SZf3zJFeytFlf.wE5E9W1uPlgcS6U7ENS2GBbBxZcgFti2R8oid8S",
+      "age": "26",
+      "createdAt": "2026-05-02T09:01:24.960Z"
+    },
+    {
+      "id": "96e6acde-5cb6-4814-9b62-0a65d2d5055f",
+      "name": "Peejay Perucho",
+      "username": "Peejay",
+      "password": "$2a$10$fAv.Po2s3J6XNGuSmbvZmezgTh5aSoKlau0j52ITiLUH0alNvn2R.",
+      "age": "20",
+      "createdAt": "2026-05-02T09:33:57.955Z"
+    }
+  ],
+  "students": [
+    {
+      "id": "s001",
+      "studentId": "2024-0001",
+      "name": "Maria Santos",
+      "course": "BS Computer Science",
+      "year": "3rd Year",
+      "email": "maria.santos@school.edu",
+      "createdAt": "2024-01-15T08:00:00.000Z"
+    },
+    {
+      "id": "s002",
+      "studentId": "2024-0002",
+      "name": "Juan dela Cruz",
+      "course": "BS Information Technology",
+      "year": "2nd Year",
+      "email": "juan.delacruz@school.edu",
+      "createdAt": "2024-01-15T08:00:00.000Z"
+    },
+    {
+      "id": "s003",
+      "studentId": "2024-0003",
+      "name": "Ana Reyes",
+      "course": "BS Computer Engineering",
+      "year": "4th Year",
+      "email": "ana.reyes@school.edu",
+      "createdAt": "2024-01-15T08:00:00.000Z"
+    },
+    {
+      "id": "s004",
+      "studentId": "2024-0004",
+      "name": "Carlos Mendoza",
+      "course": "BS Computer Science",
+      "year": "1st Year",
+      "email": "carlos.mendoza@school.edu",
+      "createdAt": "2024-01-15T08:00:00.000Z"
+    },
+    {
+      "id": "s005",
+      "studentId": "2024-0005",
+      "name": "Sofia Garcia",
+      "course": "BS Information Systems",
+      "year": "3rd Year",
+      "email": "sofia.garcia@school.edu",
+      "createdAt": "2024-01-15T08:00:00.000Z"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "sub001",
+      "code": "CS101",
+      "name": "Introduction to Programming",
+      "units": 3,
+      "description": "Fundamentals of programming using Python",
+      "createdAt": "2024-01-15T08:00:00.000Z"
+    },
+    {
+      "id": "sub002",
+      "code": "CS201",
+      "name": "Data Structures & Algorithms",
+      "units": 3,
+      "description": "Advanced data structures and algorithm analysis",
+      "createdAt": "2024-01-15T08:00:00.000Z"
+    },
+    {
+      "id": "sub003",
+      "code": "CS301",
+      "name": "Database Management Systems",
+      "units": 3,
+      "description": "Relational databases and SQL",
+      "createdAt": "2024-01-15T08:00:00.000Z"
+    },
+    {
+      "id": "sub004",
+      "code": "MATH101",
+      "name": "Calculus I",
+      "units": 4,
+      "description": "Differential and integral calculus",
+      "createdAt": "2024-01-15T08:00:00.000Z"
+    },
+    {
+      "id": "sub005",
+      "code": "CS401",
+      "name": "Software Engineering",
+      "units": 3,
+      "description": "Software development lifecycle and methodologies",
+      "createdAt": "2024-01-15T08:00:00.000Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m001",
+      "name": "Maria Santos",
+      "initials": "MS",
+      "text": "Can you check my grade for CS101?",
+      "color": "#1f7a5a",
+      "time": "2024-01-20T09:50:00.000Z",
+      "unread": false
+    },
+    {
+      "id": "m002",
+      "name": "Juan dela Cruz",
+      "initials": "JC",
+      "text": "When will the midterm results be posted?",
+      "color": "#3b82f6",
+      "time": "2024-01-20T09:15:00.000Z",
+      "unread": false
+    },
+    {
+      "id": "m003",
+      "name": "Ana Reyes",
+      "initials": "AR",
+      "text": "Thank you for updating my records!",
+      "color": "#8b5cf6",
+      "time": "2024-01-20T07:00:00.000Z",
+      "unread": false
+    },
+    {
+      "id": "m004",
+      "name": "Carlos Mendoza",
+      "initials": "CM",
+      "text": "I would like to appeal my Calculus grade.",
+      "color": "#f59e0b",
+      "time": "2024-01-19T10:00:00.000Z",
+      "unread": false
+    },
+    {
+      "id": "m005",
+      "name": "Sofia Garcia",
+      "initials": "SG",
+      "text": "Please enroll me in Software Engineering.",
+      "color": "#ef4444",
+      "time": "2024-01-18T10:00:00.000Z",
+      "unread": false
+    },
+    {
+      "id": "961e866d-08b3-4dd5-9ada-12ce9c60c291",
+      "name": "jed tipudan",
+      "initials": "JT",
+      "text": "Re: yes",
+      "color": "#1f7a5a",
+      "time": "2026-05-02T09:19:09.709Z",
+      "unread": false
+    },
+    {
+      "id": "0f38dafd-95ab-42dd-86ab-5ac239dc17d7",
+      "name": "jed tipudan",
+      "initials": "JT",
+      "text": "Re: okay",
+      "color": "#1f7a5a",
+      "time": "2026-05-02T09:19:20.992Z",
+      "unread": true
+    }
+  ],
+  "grades": [
+    {
+      "id": "g001",
+      "studentId": "s001",
+      "subjectId": "sub001",
+      "components": [
+        {
+          "name": "Quizzes",
+          "score": 88,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Midterm Exam",
+          "score": 91,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Final Exam",
+          "score": 90,
+          "maxScore": 100,
+          "weight": 40
+        }
+      ],
+      "finalGrade": 89.8,
+      "gpa": 1.75,
+      "status": "Passed",
+      "createdAt": "2024-01-20T08:00:00.000Z"
+    },
+    {
+      "id": "g002",
+      "studentId": "s001",
+      "subjectId": "sub002",
+      "components": [
+        {
+          "name": "Quizzes",
+          "score": 78,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Midterm Exam",
+          "score": 82,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Final Exam",
+          "score": 85,
+          "maxScore": 100,
+          "weight": 40
+        }
+      ],
+      "finalGrade": 82,
+      "gpa": 2.25,
+      "status": "Passed",
+      "createdAt": "2024-01-20T08:00:00.000Z"
+    },
+    {
+      "id": "g003",
+      "studentId": "s002",
+      "subjectId": "sub001",
+      "components": [
+        {
+          "name": "Quizzes",
+          "score": 72,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Midterm Exam",
+          "score": 68,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Final Exam",
+          "score": 75,
+          "maxScore": 100,
+          "weight": 40
+        }
+      ],
+      "finalGrade": 72,
+      "gpa": 5,
+      "status": "Failed",
+      "createdAt": "2024-01-20T08:00:00.000Z"
+    },
+    {
+      "id": "g004",
+      "studentId": "s003",
+      "subjectId": "sub003",
+      "components": [
+        {
+          "name": "Quizzes",
+          "score": 95,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Midterm Exam",
+          "score": 93,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Final Exam",
+          "score": 96,
+          "maxScore": 100,
+          "weight": 40
+        }
+      ],
+      "finalGrade": 94.8,
+      "gpa": 1.25,
+      "status": "Passed",
+      "createdAt": "2024-01-20T08:00:00.000Z"
+    },
+    {
+      "id": "g005",
+      "studentId": "s004",
+      "subjectId": "sub004",
+      "components": [
+        {
+          "name": "Quizzes",
+          "score": 55,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Midterm Exam",
+          "score": 58,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Final Exam",
+          "score": 60,
+          "maxScore": 100,
+          "weight": 40
+        }
+      ],
+      "finalGrade": 57.9,
+      "gpa": 5,
+      "status": "Failed",
+      "createdAt": "2024-01-20T08:00:00.000Z"
+    },
+    {
+      "id": "g006",
+      "studentId": "s005",
+      "subjectId": "sub005",
+      "components": [
+        {
+          "name": "Quizzes",
+          "score": 84,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Midterm Exam",
+          "score": 87,
+          "maxScore": 100,
+          "weight": 30
+        },
+        {
+          "name": "Final Exam",
+          "score": 92,
+          "maxScore": 100,
+          "weight": 40
+        }
+      ],
+      "finalGrade": 88.3,
+      "gpa": 1.75,
+      "status": "Passed",
+      "createdAt": "2024-01-20T08:00:00.000Z"
+    }
+  ]
+}

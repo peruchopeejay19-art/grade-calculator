@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GradeWise — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="auth-body">
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <div class="auth-wrapper">
+    <!-- LEFT PANEL -->
+    <div class="auth-left">
+      <div class="auth-left-content">
+        <div class="auth-logo">
+          <i class="fas fa-graduation-cap"></i>
+          <span>GradeWise</span>
+        </div>
+        <h1 class="auth-headline">Grades,<br/>Calculated<br/><span>Instantly.</span></h1>
+        <p class="auth-sub">A smart academic dashboard for tracking student performance, GPA, and pass/fail status — all in one place.</p>
+        <div class="auth-features">
+          <div class="auth-feature-item"><i class="fas fa-check-circle"></i> Real-time GPA calculation</div>
+          <div class="auth-feature-item"><i class="fas fa-check-circle"></i> Full student & subject management</div>
+          <div class="auth-feature-item"><i class="fas fa-check-circle"></i> Secure JWT authentication</div>
+        </div>
+        <div class="auth-avatars">
+          <div class="avatar-stack">
+            <div class="av" style="background:#a8edca">M</div>
+            <div class="av" style="background:#7dd3b0">J</div>
+            <div class="av" style="background:#4db88a">A</div>
+            <div class="av" style="background:#2a9d6f">C</div>
+          </div>
+          <span>Trusted by 500+ students</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Login</button>
+          <button class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+          <h2>Welcome back 👋</h2>
+          <p class="form-sub">Sign in to your GradeWise account</p>
+          <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="login-username" placeholder="Username" required/>
+          </div>
+          <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="login-password" placeholder="Password" required/>
+            <i class="fas fa-eye toggle-pw" onclick="togglePw('login-password', this)"></i>
+          </div>
+          <button type="submit" class="btn-auth" id="login-btn">
+            <span>Login</span><i class="fas fa-arrow-right"></i>
+          </button>
+          <p class="switch-text">Don't have an account? <a href="#" onclick="switchTab('signup')">Sign up</a></p>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signup-form" class="auth-form hidden" onsubmit="handleSignup(event)">
+          <h2>Create account ✨</h2>
+          <p class="form-sub">Join GradeWise today</p>
+          <div class="input-group">
+            <i class="fas fa-id-badge"></i>
+            <input type="text" id="signup-name" placeholder="Full Name" required/>
+          </div>
+          <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="signup-username" placeholder="Username" required/>
+          </div>
+          <div class="input-group">
+            <i class="fas fa-calendar"></i>
+            <input type="number" id="signup-age" placeholder="Age" min="1" max="100"/>
+          </div>
+          <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="signup-password" placeholder="Password" required/>
+            <i class="fas fa-eye toggle-pw" onclick="togglePw('signup-password', this)"></i>
+          </div>
+          <button type="submit" class="btn-auth" id="signup-btn">
+            <span>Create Account</span><i class="fas fa-arrow-right"></i>
+          </button>
+          <p class="switch-text">Already have an account? <a href="#" onclick="switchTab('login')">Login</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

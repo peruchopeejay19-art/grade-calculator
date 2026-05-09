@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GradeWise — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="dash-body">
+
+  <div id="toast" class="toast"></div>
+
+  <!-- NOTIFICATIONS PANEL -->
+  <div id="notif-overlay" class="panel-overlay hidden" onclick="closeNotif()"></div>
+  <div id="notif-panel" class="side-panel hidden">
+    <div class="panel-header">
+      <h3><i class="fas fa-bell"></i> Notifications</h3>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark all read</button>
+        <button class="modal-close" onclick="closeNotif()"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <div id="notif-list" class="panel-body"></div>
+  </div>
+
+  <!-- MESSAGES PANEL -->
+  <div id="msg-overlay" class="panel-overlay hidden" onclick="closeMsg()"></div>
+  <div id="msg-panel" class="side-panel hidden">
+    <div class="panel-header">
+      <h3><i class="fas fa-envelope"></i> Messages</h3>
+      <button class="modal-close" onclick="closeMsg()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="msg-list" class="panel-body"></div>
+  </div>
+
+  <!-- SEARCH RESULTS DROPDOWN -->
+  <div id="search-dropdown" class="search-dropdown hidden"></div>
+
+  <!-- MODAL -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()"></div>
+  <div id="modal" class="modal hidden">
+    <div class="modal-header">
+      <h3 id="modal-title"></h3>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+
+  <!-- CONFIRM -->
+  <div id="confirm-overlay" class="modal-overlay hidden" onclick="closeConfirm()"></div>
+  <div id="confirm-modal" class="modal hidden" style="max-width:420px">
+    <div class="modal-header">
+      <h3><i class="fas fa-exclamation-triangle" style="color:#ef4444"></i> Confirm Delete</h3>
+      <button class="modal-close" onclick="closeConfirm()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-msg" style="margin-bottom:24px;color:#64748b;font-size:14px"></p>
+      <div style="display:flex;gap:12px;justify-content:flex-end">
+        <button class="btn btn-ghost" onclick="closeConfirm()">Cancel</button>
+        <button class="btn btn-danger" id="confirm-ok-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+        <span class="logo-text">GradeWise</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-label">MAIN MENU</div>
+        <a href="#" class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+          <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="students" onclick="navigate('students')">
+          <i class="fas fa-user-graduate"></i><span>Student Records</span>
+        </a>
+        <a href="#" class="nav-item" data-page="subjects" onclick="navigate('subjects')">
+          <i class="fas fa-book-open"></i><span>Subjects</span>
+        </a>
+        <a href="#" class="nav-item" data-page="grades" onclick="navigate('grades')">
+          <i class="fas fa-star-half-alt"></i><span>Grades Entry</span>
+        </a>
+        <div class="nav-label" style="margin-top:16px">TOOLS</div>
+        <a href="#" class="nav-item" data-page="calculator" onclick="navigate('calculator')">
+          <i class="fas fa-calculator"></i><span>Calculator</span>
+        </a>
+        <div class="nav-label" style="margin-top:16px">ACCOUNT</div>
+        <a href="#" class="nav-item" data-page="settings" onclick="navigate('settings')">
+          <i class="fas fa-cog"></i><span>Settings</span>
+        </a>
+      </nav>
+      <button class="sidebar-logout" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </button>
+    </aside>
+
+    <div class="main-wrapper">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="global-search" placeholder="Search students, subjects..." oninput="handleSearch(this.value)"/>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="notif-btn" onclick="toggleNotif()"><i class="fas fa-bell"></i><span class="badge" id="notif-badge">0</span></button>
+          <button class="icon-btn" id="msg-btn" onclick="toggleMsg()"><i class="fas fa-envelope"></i><span class="badge badge-blue" id="msg-badge" style="display:none">0</span></button>
+          <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle dark mode"><i class="fas fa-moon" id="theme-icon"></i></button>
+          <div class="user-avatar" onclick="navigate('settings')">
+            <div class="avatar-circle" id="avatar-initials">U</div>
+            <div class="user-info">
+              <span class="user-name" id="topbar-username">User</span>
+              <span class="user-role">Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- DASHBOARD -->
+        <section id="page-dashboard" class="page active">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Dashboard</h1>
+              <p class="page-subtitle" id="welcome-msg">Welcome back!</p>
+            </div>
+            <span class="date-badge"><i class="fas fa-calendar-alt"></i> <span id="current-date"></span></span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card" style="--accent:#1f7a5a">
+              <div class="stat-icon" style="background:rgba(31,122,90,0.12);color:#1f7a5a"><i class="fas fa-user-graduate"></i></div>
+              <div class="stat-info"><span class="stat-label">Total Students</span><span class="stat-value" id="stat-students">0</span><span class="stat-change positive"><i class="fas fa-arrow-up"></i> Active</span></div>
+            </div>
+            <div class="stat-card" style="--accent:#3b82f6">
+              <div class="stat-icon" style="background:rgba(59,130,246,0.12);color:#3b82f6"><i class="fas fa-book-open"></i></div>
+              <div class="stat-info"><span class="stat-label">Total Subjects</span><span class="stat-value" id="stat-subjects">0</span><span class="stat-change positive"><i class="fas fa-arrow-up"></i> Enrolled</span></div>
+            </div>
+            <div class="stat-card" style="--accent:#8b5cf6">
+              <div class="stat-icon" style="background:rgba(139,92,246,0.12);color:#8b5cf6"><i class="fas fa-clipboard-list"></i></div>
+              <div class="stat-info"><span class="stat-label">Grade Records</span><span class="stat-value" id="stat-grades">0</span><span class="stat-change positive"><i class="fas fa-arrow-up"></i> Recorded</span></div>
+            </div>
+            <div class="stat-card" style="--accent:#f59e0b">
+              <div class="stat-icon" style="background:rgba(245,158,11,0.12);color:#f59e0b"><i class="fas fa-percentage"></i></div>
+              <div class="stat-info"><span class="stat-label">Passing Rate</span><span class="stat-value" id="stat-passing">0%</span><span class="stat-change" id="stat-passing-change"><i class="fas fa-minus"></i> Rate</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><i class="fas fa-table"></i> Recent Grade Records</h2>
+              <button class="btn btn-primary btn-sm" onclick="navigate('grades')"><i class="fas fa-plus"></i> Add Grade</button>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead><tr><th>Student ID</th><th>Name</th><th>Subject</th><th>Components</th><th>Final Grade</th><th>GPA</th><th>Status</th><th>Progress</th></tr></thead>
+                <tbody id="dashboard-tbody"><tr><td colspan="8" class="empty-row"><div class="spinner"></div></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section id="page-students" class="page">
+          <div class="page-header">
+            <div><h1 class="page-title">Student Management</h1><p class="page-subtitle">Manage all enrolled students</p></div>
+            <div class="page-header-actions">
+              <button class="btn btn-ghost btn-sm" onclick="deleteAllStudents()"><i class="fas fa-trash"></i> Delete All</button>
+              <button class="btn btn-primary" onclick="openAddStudent()"><i class="fas fa-plus"></i> Add Student</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><i class="fas fa-users"></i> Student Records</h2>
+              <div class="table-search"><i class="fas fa-search"></i><input type="text" placeholder="Search students..." oninput="filterStudents(this.value)"/></div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead><tr><th>ID Number</th><th>Full Name</th><th>Course</th><th>Year</th><th>Email</th><th>Actions</th></tr></thead>
+                <tbody id="students-tbody"><tr><td colspan="6" class="empty-row"><div class="spinner"></div></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUBJECTS -->
+        <section id="page-subjects" class="page">
+          <div class="page-header">
+            <div><h1 class="page-title">Subject Management</h1><p class="page-subtitle">Manage all academic subjects</p></div>
+            <button class="btn btn-primary" onclick="openAddSubject()"><i class="fas fa-plus"></i> Add Subject</button>
+          </div>
+          <div class="subjects-grid" id="subjects-grid"><div class="empty-state"><div class="spinner"></div></div></div>
+        </section>
+
+        <!-- GRADES -->
+        <section id="page-grades" class="page">
+          <div class="page-header">
+            <div><h1 class="page-title">Grades Entry</h1><p class="page-subtitle">Record and manage student grades with custom components</p></div>
+            <button class="btn btn-primary" onclick="openAddGrade()"><i class="fas fa-plus"></i> Add Grade</button>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><i class="fas fa-list-alt"></i> All Grade Records</h2>
+              <div class="table-search"><i class="fas fa-search"></i><input type="text" placeholder="Search grades..." oninput="filterGrades(this.value)"/></div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead><tr><th>Student</th><th>Subject</th><th>Components</th><th>Final Grade</th><th>GPA</th><th>Status</th><th>Progress</th><th>Actions</th></tr></thead>
+                <tbody id="grades-tbody"><tr><td colspan="8" class="empty-row"><div class="spinner"></div></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CALCULATOR -->
+        <section id="page-calculator" class="page">
+          <div class="page-header">
+            <div><h1 class="page-title">Grade Calculator</h1><p class="page-subtitle">Add components and assign weights — must total 100%</p></div>
+          </div>
+          <div class="calc-page-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-calculator"></i> Grade Calculator</h2>
+              </div>
+              <div style="padding:22px">
+                <p style="font-size:13px;color:#64748b;margin-bottom:16px">Add grade components and assign weights. Weights must total 100%.</p>
+                <div class="comp-header-row">
+                  <span>Component</span><span>Score</span><span>Max</span><span>Weight %</span><span></span>
+                </div>
+                <div class="components-list" id="calc-components"></div>
+                <button class="btn btn-ghost btn-sm" id="add-calc-comp" style="margin-top:8px"><i class="fas fa-plus"></i> Add Component</button>
+                <div class="weight-total" id="calc-weight-total" style="margin-top:12px">Total Weight: 0%</div>
+                <div class="grade-preview-box" id="calc-preview">
+                  <div class="preview-label-top"><i class="fas fa-bolt"></i> Live Preview</div>
+                  <div class="preview-grid">
+                    <div class="preview-item"><div class="preview-val" id="calc-prev-grade">—</div><div class="preview-lbl">Final Grade</div></div>
+                    <div class="preview-item"><div class="preview-val" id="calc-prev-gpa">—</div><div class="preview-lbl">GPA</div></div>
+                    <div class="preview-item"><div class="preview-val" id="calc-prev-status">—</div><div class="preview-lbl">Status</div></div>
+                  </div>
+                  <div style="margin-top:16px">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-bottom:6px">
+                      <span>Grade Progress</span><span id="calc-prev-pct">0%</span>
+                    </div>
+                    <div class="prog-bg"><div class="prog-fill" id="calc-prev-bar" style="width:0%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title"><i class="fas fa-book"></i> GPA Scale Reference</h2></div>
+              <div style="padding:0">
+                <table class="data-table">
+                  <thead><tr><th>Grade Range</th><th>GPA</th><th>Equivalent</th></tr></thead>
+                  <tbody>
+                    <tr><td>97 – 100</td><td><span class="gpa-badge gpa-excellent">1.00</span></td><td>Excellent</td></tr>
+                    <tr><td>94 – 96</td><td><span class="gpa-badge gpa-excellent">1.25</span></td><td>Excellent</td></tr>
+                    <tr><td>91 – 93</td><td><span class="gpa-badge gpa-vgood">1.50</span></td><td>Very Good</td></tr>
+                    <tr><td>88 – 90</td><td><span class="gpa-badge gpa-vgood">1.75</span></td><td>Very Good</td></tr>
+                    <tr><td>85 – 87</td><td><span class="gpa-badge gpa-good">2.00</span></td><td>Good</td></tr>
+                    <tr><td>82 – 84</td><td><span class="gpa-badge gpa-good">2.25</span></td><td>Good</td></tr>
+                    <tr><td>79 – 81</td><td><span class="gpa-badge gpa-sat">2.50</span></td><td>Satisfactory</td></tr>
+                    <tr><td>76 – 78</td><td><span class="gpa-badge gpa-sat">2.75</span></td><td>Satisfactory</td></tr>
+                    <tr><td>75</td><td><span class="gpa-badge gpa-sat">3.00</span></td><td>Passing</td></tr>
+                    <tr><td>Below 75</td><td><span class="gpa-badge gpa-fail">5.00</span></td><td>Failed</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="page-settings" class="page">
+          <div class="page-header"><div><h1 class="page-title">Settings</h1><p class="page-subtitle">Manage your account preferences</p></div></div>
+          <div class="settings-grid">
+            <div class="card settings-card">
+              <div class="settings-avatar-section">
+                <div class="settings-avatar" id="settings-avatar">U</div>
+                <div><h3 id="settings-name">User</h3><p id="settings-username" style="color:#64748b;font-size:14px">@username</p></div>
+              </div>
+              <div class="settings-info">
+                <div class="settings-row"><span>Role</span><strong>Administrator</strong></div>
+                <div class="settings-row"><span>Status</span><strong style="color:#1f7a5a">Active</strong></div>
+              </div>
+            </div>
+            <div class="card settings-card">
+              <h3 style="margin-bottom:20px;font-size:16px;font-weight:600">System Info</h3>
+              <div class="settings-info">
+                <div class="settings-row"><span>App Version</span><strong>v1.0.0</strong></div>
+                <div class="settings-row"><span>Backend</span><strong>Node.js + Express</strong></div>
+                <div class="settings-row"><span>Auth</span><strong>JWT + bcrypt</strong></div>
+                <div class="settings-row"><span>Database</span><strong>JSON Server</strong></div>
+                <div class="settings-row"><span>Architecture</span><strong>MVC</strong></div>
+              </div>
+              <button class="btn btn-danger" style="margin-top:20px;width:100%" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
